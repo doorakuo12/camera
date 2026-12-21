@@ -1,26 +1,37 @@
+@charset "utf-8";
+
+/* ==================================
+   字體引入（Google Fonts）
+================================== */
 @import url('https://fonts.googleapis.com/css2?family=Rubik+Scribble&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Moirai+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');
 
-:root{
-    --white:rgba(255, 255, 255, 1);
-    --white_alpha:rgb(75, 228, 252);
+/* ==================================
+   全域顏色與變數設定
+================================== */
+:root {
+    --white: rgba(255, 255, 255, 1);
+    --white_alpha: rgb(75, 228, 252);
 
-    --themecolor:rgb(255, 255, 255);
-    --themecolor_dark:rgb(227, 42, 42);
-    
-    --textcolor:rgb(227, 42, 42);/*標題色*/
-    --textcolor_l:rgb(78, 55, 48);
-    --textcolor_d:rgb(78, 55, 48);
-    --textcolor_h:rgb(174, 174, 174);/*hover時的顏色*/
-    --textshadow:rgba(60, 42, 28, 0.5);
+    --themecolor: rgb(255, 255, 255);
+    --themecolor_dark: rgb(227, 42, 42);
+
+    --textcolor: rgb(227, 42, 42);        /*標題色*/
+    --textcolor_l: rgb(78, 55, 48);
+    --textcolor_d: rgb(78, 55, 48);
+    --textcolor_h: rgb(174, 174, 174);    /*hover時的顏色*/
+    --textshadow: rgba(60, 42, 28, 0.5);
 
     --swiper-theme-color: ;
 }
 
-body{
+/* ==================================
+   全站基礎樣式（Body / 容器 / 連結）
+================================== */
+body {
     padding: 0;
     margin: 0;
     font-size: 1.3rem;
@@ -29,11 +40,13 @@ body{
     font-family: "Montserrat", "Noto Sans TC", sans-serif;
 }
 
-::selection{
+/* 反白選取文字時的樣式 */
+::selection {
     background: var(--textcolor_h);
     color: var(--white);
 }
 
+/* 通用置中內容容器 */
 .container {
     width: 100%;
     max-width: 850px;       /* 【關鍵】限制電腦版最大寬度，覺得還太大可改 500px~600px */
@@ -43,105 +56,118 @@ body{
 }
 
 .container h1 {
-    text-align: center;    
+    text-align: center;
     margin-bottom: 30px;
 }
 
-a{
+/* 超連結預設與滑過樣式 */
+a {
     text-decoration: none;
-    color:rgb(78, 55, 48);/*小字顏色*/
+    color: rgb(78, 55, 48); /*小字顏色*/
     display: inline-block;
 }
 
-a:hover{
+a:hover {
     color: var(--textcolor_h);
 }
 
+/* ==================================
+   Header 頁首 / Logo / 漢堡選單
+================================== */
 /*header*/
-header{
+header {
     width: 100%;
     height: auto;
-    display:flex;
+    display: flex;
     background: #B3FDBC; /* 保留你設定的顏色 */
 }
 
+/* 手機版漢堡選單圖示顏色 */
 .menu svg {
-    fill:rgb(227, 42, 42);
+    fill: rgb(227, 42, 42);
 }
 
 /*logo*/
-.logo{
-    flex:1;
+.logo {
+    flex: 1;
     text-align: center;
 }
 
-.logo img{
+.logo img {
     width: 10%;
-    padding:10px;
+    padding: 10px;
 }
 
+/* ==================================
+   Nav 頂部黏性導覽列
+================================== */
 /*nav*/
-nav{
-    flex:0 0 100%;
+nav {
+    flex: 0 0 100%;
     text-align: center;
 
-    position: sticky;
-    top:0;
+    position: sticky;       /* 捲動時固定吸附在視窗最上方 */
+    top: 0;
     z-index: 1000000;
 
     background: var(--themecolor_dark);
     display: flex;
-    justify-content:center;
+    justify-content: center;
 }
 
-nav a{
-    flex:0 0 10%;
+nav a {
+    flex: 0 0 10%;
     padding: 15px;
     font-weight: bold;
-    color:rgb(255, 255, 255);
+    color: rgb(255, 255, 255);
 }
 
+/* ==================================
+   Swiper 主視覺影片輪播區
+================================== */
 /*swiper*/
-.swiper{
+.swiper {
     width: 100%;
     height: 60vh;
-    --swiper-navigation-color: rgb(227, 42, 42);
-    --swiper-pagination-color: rgb(227, 42, 42);
+    --swiper-navigation-color: rgb(227, 42, 42);  /* 左右箭頭顏色 */
+    --swiper-pagination-color: rgb(227, 42, 42);  /* 分頁圓點顏色 */
 }
 
-.swiper-slide{
+.swiper-slide {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.swiper-slide h1{
+/* 疊加在輪播影片上的主標題 */
+.swiper-slide h1 {
     position: absolute;
-    top:18%;
-	left:50%;
-	transform: translate(-50%, -50%);
+    top: 18%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
     font-family: "Rubik Scribble", system-ui;
     font-size: 150px;
-    color:rgb(227, 42, 42);
+    color: rgb(227, 42, 42);
     text-shadow: 0 4px 24px var(--textshadow);
 }
 
-.swiper-slide img{
+.swiper-slide img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.swiper-slide video{
+.swiper-slide video {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.swiper-pagination-bullet{
+/* 下方分頁圓點尺寸 */
+.swiper-pagination-bullet {
     width: 20px;
     height: 20px;
 }
@@ -160,7 +186,7 @@ nav a{
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 20s linear infinite;
+    animation: marquee 20s linear infinite; /* 無限循環向左捲動 */
 }
 
 .marquee-content {
@@ -175,9 +201,12 @@ nav a{
     to { transform: translateX(-50%); }
 }
 
+/* ==================================
+   Section 共用區塊樣式
+================================== */
 /*section*/
-section{
-    display:flex;
+section {
+    display: flex;
     flex-direction: column;
 
     width: 80%;
@@ -186,14 +215,14 @@ section{
     /* border: solid 4px #67C0C7; */
 }
 
-section h1{
-    flex:1;
+section h1 {
+    flex: 1;
     text-align: center;
     font-family: "Moirai One", system-ui;
 }
 
-section h2{
-    flex:1;
+section h2 {
+    flex: 1;
     text-align: center;
     font-family: "Moirai One", system-ui;
     color: rgb(78, 55, 48);
@@ -201,19 +230,23 @@ section h2{
     background-color: #c4c4c4;
 }
 
-section p{
+section p {
     text-align: center;
 }
 
+/* ==================================
+   Aside 分類頁籤切換列（拍攝效果展示）
+================================== */
 /*aside*/
-aside{
-    flex:1;
-    display:flex;
+aside {
+    flex: 1;
+    display: flex;
     line-height: 3em;
 }
 
-aside .list{
-    flex:1;
+/* 頁籤預設樣式 */
+aside .list {
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -223,86 +256,95 @@ aside .list{
     border-radius: 50px 50px 0 0;
 }
 
-.list:hover{
+/* 頁籤滑過樣式 */
+.list:hover {
     border-top: solid 5px rgb(255, 255, 255);
-	cursor:pointer;
+    cursor: pointer;
     color: rgb(78, 55, 48);
     background-color: #B3FDBC;
 }
 
-aside .ch_bg{
-	border-top: solid 5px #B3FDBC;
+/* 頁籤目前選中狀態（由 JS 切換） */
+aside .ch_bg {
+    border-top: solid 5px #B3FDBC;
     background: #B3FDBC;
-    color:rgb(227, 42, 42);
+    color: rgb(227, 42, 42);
     border-radius: 50px 50px 0 0;
 }
 
+/* ==================================
+   Article 與 Content 內容展示區
+================================== */
 /*article*/
-article{
-	flex:1;
+article {
+    flex: 1;
     height: auto;
     overflow: hidden;
 }
 
 /*content*/
-.content{
-    width:100%;
-    height:auto;
+.content {
+    width: 100%;
+    height: auto;
     padding: 20px;
     box-sizing: border-box;
 
-    display:flex;
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
+/* ==================================
+   Card 卡片樣式（p1 功能介紹 & 展示卡片）
+================================== */
 /*card*/
-.card-grid {/*三功能介紹*/
+.card-grid { /*三功能介紹*/
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 電腦版固定均分三欄 */
     gap: 10px;
-    width:100%;
+    width: 100%;
     /* border-radius: 50%; */
 }
 
-.card{
-	flex: 0 0 calc((100% - 10px *2)/3);
-	cursor:pointer;
+.card {
+    flex: 0 0 calc((100% - 10px * 2) / 3);
+    cursor: pointer;
     overflow: hidden;
     padding: 10px;
     box-sizing: border-box;
     transition: transform .4s ease, box-shadow .4s ease;
 }
 
-.card .imgbox{
-	width:100%;
-    aspect-ratio: 3/2;
-	overflow:hidden;
+.card .imgbox {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
 }
 
-.card img{
+.card img {
     display: block;
-	width:100%;
+    width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.card:hover{
+/* 滑鼠移入卡片微微浮起並加陰影 */
+.card:hover {
     transform: translateY(-10px);
     box-shadow: 2px 2px 8px var(--textshadow);
 }
 
-.card h3{
+.card h3 {
     line-height: 1em;
 }
 
-.card span{
-    font-size: clamp(0.5rem, 1rem, 2rem); 
+.card span {
+    font-size: clamp(0.5rem, 1rem, 2rem);
     line-height: 1em;
 }
 
 /* ==================================
-   p2可滑動照片的卡片
+   p2 可滑動照片的卡片（逛展紀錄）
 ================================== */
 .article-link {
     display: block;
@@ -325,12 +367,13 @@ article{
     background-color: rgb(255, 255, 255);
 }
 
+/* 卡片上半部：可橫向滑動的照片區 */
 .a_top {
     width: 100%;
     display: flex;
-    gap: 0px;                     /* 圖片之間的空隙，視覺區隔更明顯 */
+    gap: 0px;                      /* 圖片之間的空隙，視覺區隔更明顯 */
     overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: x mandatory; /* 滑動時自動吸附對齊 */
     -webkit-overflow-scrolling: touch;
 }
 
@@ -346,7 +389,7 @@ article{
 
 /* --- 美化水平捲軸（Chrome / Edge / Safari） --- */
 .a_top::-webkit-scrollbar {
-    height: 6;                   /* 捲軸高度變細 */
+    height: 6;                     /* 捲軸高度變細 */
 }
 
 .a_top::-webkit-scrollbar-track {
@@ -362,18 +405,19 @@ article{
     background: #4ea5ac;           /* 滑鼠移到拉桿上稍微變深 */
 }
 
+/* 卡片下半部：文字說明區 */
 .a_down {
-    width: 100%;             /* 【修改 2】寬度改為佔滿 100% */
-    box-sizing: border-box;  /* 確保 padding 不會撐破 100% 寬度 */
+    width: 100%;                   /* 【修改 2】寬度改為佔滿 100% */
+    box-sizing: border-box;        /* 確保 padding 不會撐破 100% 寬度 */
     padding: 5%;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;     /* 【修改 3】讓內部區塊水平置中 */
-    text-align: center;      /* 【修改 3】讓文字內容置中 */
+    align-items: center;           /* 【修改 3】讓內部區塊水平置中 */
+    text-align: center;            /* 【修改 3】讓文字內容置中 */
     line-height: 1.8rem;
     background-color: #B3FDBC;
-    color:rgb(78, 55, 48);
+    color: rgb(78, 55, 48);
 }
 
 .a_down h2 {
@@ -386,7 +430,9 @@ article{
     margin: 0;
 }
 
-
+/* ==================================
+   小廣告（左側固定浮動視窗）
+================================== */
 /*小廣告*/
 /* === 電腦版：直式長方形廣告框 === */
 .floating-ad {
@@ -394,7 +440,7 @@ article{
     left: clamp(10px, 1.8vw, 28px);
     top: 80%;
     transform: translateY(-50%);
-    width: clamp(130px, 13vw, 200px);  /* 隨螢幕寬度等比例縮放 */
+    width: clamp(130px, 13vw, 200px); /* 隨螢幕寬度等比例縮放 */
     z-index: 9999;
 
     display: grid;
@@ -412,10 +458,12 @@ article{
     transition: transform 0.25s ease;
 }
 
+/* 滑鼠移入廣告時微放大傾斜 */
 .floating-ad:hover {
     transform: translateY(-50%) scale(1.05) rotate(-1.5deg);
 }
 
+/* 廣告頂部標題列 */
 .ad-header {
     grid-area: header;
     display: flex;
@@ -429,6 +477,7 @@ article{
     border-bottom: 2px solid #222222;
 }
 
+/* 廣告關閉按鈕 */
 .ad-close {
     background: #B3FDBC;
     color: #222222;
@@ -544,38 +593,47 @@ article{
     }
 }
 
+/* ==================================
+   Top 回到頂部按鈕
+================================== */
 /* top按鍵 */
-.totopbt{
-    position:fixed;
-    right:20px;
+.totopbt {
+    position: fixed;
+    right: 20px;
     bottom: 20px;
     z-index: 1000000;
 }
 
-.totopbt a{
-    display:block;
-	width:50px;
-	height:50px;
+.totopbt a {
+    display: block;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     text-align: center;
-    line-height:50px;
+    line-height: 50px;
     background: rgb(227, 42, 42);
-    color:var(--white);
+    color: var(--white);
 }
 
-.totopbt a:hover{
-    background:#B3FDBC;
-    color:var(--white);
+.totopbt a:hover {
+    background: #B3FDBC;
+    color: var(--white);
 }
 
+/* ==================================
+   Footer 頁尾
+================================== */
 /*footer*/
-footer{
+footer {
     clear: both;
     width: 100%;
     padding: 50px 0px;
     text-align: center;
 }
 
+/* ==================================
+   RWD 響應式斷點設定
+================================== */
 /*for tablets*/
 @media only screen and (max-width: 1200px) {
 }
@@ -583,63 +641,133 @@ footer{
 /*for mobile*/
 @media only screen and (max-width: 768px) {
 
-body{
-    font-size: 1.3rem;
-}
+    /* 1. 內文基礎字體縮小（會連帶縮小未特別指定字級的文字） */
+    body {
+        font-size: 0.9rem;          /* 原本 1.3rem → 縮小為 0.9rem */
+    }
 
-/*logo*/
-.logo img{
-    width: 30%;
-}
+    /* 2. 主視覺大標題（Swiper 裡的 KITTY CAMERA） */
+    .swiper-slide h1 {
+        top: 30%;
+        font-size: clamp(2.2rem, 11vw, 3.2rem); /* 原本 80px → 依手機寬度自動縮放 */
+    }
 
-/*menu*/
-.menu{
-	position:absolute;
-	right:20px;
-	top:20px;
-	width:12%;
-	display:block;
-}
+    /* 3. 各區塊主標題（如 ★ 功能介紹 ★、★ 拍攝效果展示 ★） */
+    section h1 {
+        font-size: 1.35rem;
+    }
 
-.menu:hover{
-	cursor:pointer;
-}
+    /* 4. 區塊次標題與功能卡片灰底標題（方便輕巧、顏色鮮艷、自動閃燈） */
+    section h2 {
+        font-size: 0.85rem;
+        padding: 4px 6px;
+    }
 
-/*nav*/
-nav{
-    flex-direction: column;
-}
+    /* 5. 內文段落（卡片說明文字、逛展前言） */
+    section p {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
 
-nav a{
-    border-top:solid 1px var(--themecolor);
-}
+    /* 6. p2 可滑動照片卡片的標題與內文 */
+    .a_down {
+        line-height: 1.45rem;
+    }
 
-/*swiper*/
-.swiper{
-    height: 60vh;
-}
+    .a_down h2 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
 
-.swiper-slide h1{
-    top:30%;
-    font-size: 80px;
-}
+    /* 7. 跑馬燈與導覽列字體同步縮小 */
+    .marquee-content {
+        font-size: 1rem;
+    }
 
-/*article*/
-article{
-    height: auto;
-    flex: none;
-    overflow: hidden;
-}
+    nav a {
+        font-size: 0.95rem;
+        padding: 10px;
+    }
 
-.content{
-    height: auto;
-    display: flex;
-    flex-direction: column;
-}
+    /* --- 以下保留你原本手機版的其他排版設定 --- */
+    .logo img {
+        width: 30%;
+    }
 
-/*card*/
-.card{
-	flex: 0 0 calc((100% - 10px *1)/2);
-}
+    .menu {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 12%;
+        display: block;
+    }
 
+    .menu:hover {
+        cursor: pointer;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav a {
+        border-top: solid 1px var(--themecolor);
+    }
+
+    .swiper {
+        height: 60vh;
+    }
+
+    article {
+        height: auto;
+        flex: none;
+        overflow: hidden;
+    }
+
+    .content {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card {
+    border: 3px solid #B3FDBC;                    /* 搭配頁首與 p2 的薄荷綠框線 */
+    border-radius: 24px;                          /* 圓角外框 */
+    background-color: #ffffff;                    /* 白底讓區塊更明確 */
+    padding: 16px;                                /* 留出內距，避免圖文貼到框線 */
+    box-shadow: 0 4px 10px rgba(60, 42, 28, 0.1); /* 淡淡陰影增加卡片立體感 */
+    }
+
+    /* 手機版：取消 hover 殘留浮起，改用點擊按壓（:active）回饋 */
+    .card:hover {
+        transform: none;
+        box-shadow: 0 4px 10px rgba(60, 42, 28, 0.1);
+    }
+
+    .card:active {
+        transform: scale(0.97);                       /* 手指按下時微微縮放 */
+        border-color: rgb(227, 42, 42);               /* 按下時框線變主題紅 */
+    }
+
+    /* 功能介紹：手機版改為單欄直式排列 */
+    .card-grid {
+        grid-template-columns: 1fr;   /* 從三欄改為單欄垂直排列 */
+        gap: 12px;                    /* 三張卡片之間的上下間距 */
+    }
+
+    /* 限制單欄時的卡片寬度，避免插畫與灰底標題被撐得過大 */
+    .card-grid .card {
+        width: 100%;
+        max-width: 260px;             /* 覺得太大或太小可調整此數值（例如 200px～280px） */
+        margin: 0 auto;               /* 讓每張卡片水平置中 */
+    }
+
+    .card-grid .card a {
+        display: block;
+        width: 100%;
+    }
+
+    .card-grid .card img {
+        height: auto;                 /* 維持插畫原始比例 */
+    }
 }
