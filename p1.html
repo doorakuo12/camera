@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
+<link href="css/camera.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="https://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript" src="js/camera.js"></script>
+<title>CAMERA</title>
+
+<!--swiper-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+<!--original-->
+
+</head>
+
+<body id="gototop">
+
+<header>
+        <!--logo-->
+        <div class="logo">
+            <a href="p2.html">
+            <img src="images/logo.PNG">
+            </a>
+        </div>
+        <!--menu-->
+        <div class="menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" stroke="currentColor"/></svg>
+        </div>
+</header> 
+
+<!--nav-->
+<nav></nav>
+
+<!-- swiper -->
+<div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+
+        <div class="swiper-slide"> <!--影片1-->
+        <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
+                    <source src="images/hero.MP4" type="video/mp4">
+            </video> 
+            <h1>KITTY CAMERA</h1>   
+        </div>
+
+        <div class="swiper-slide"> <!--影片2-->
+        <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
+                    <source src="images/hero2.MP4" type="video/mp4">
+        </video>    
+        </div>
+
+    </div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+</div>
+
+<!-- marquee 跑馬燈 -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                DoraKUO's camera 📷 SAY CHEESE🧀🧀🧀💥 DoraKUO's camera 📷 SAY CHEESE 🧀
+                DoraKUO's🧀🧀🧀🧀🧀🧀camera 📷 SAY CHEESE 💥 DoraKUO's camera 📷 
+            </div>
+            <div class="marquee-content" aria-hidden="true">
+                DoraKUO's camera 📷 SAY CHEESE 💥 DoraKUO's camera 📷 SAY CHEESE 🧀
+                DoraKUO's camera 📷 🧀🧀🧀🧀🧀🧀🧀💥 DoraKUO's camera 📷 SAY CHEESE 🧀
+            </div>
+        </div>
+    </div>
+
+<!-- introduce 1 -->
+<section class="container section-padding">
+    <h1>★ 功能介紹 ★</h1>
+    <article>
+        <!-- 改用統一的 Grid 排版容器 -->
+        <div class="card-grid">
+            <div class="card">
+                <a href="p2.html">
+                    <img src="images/u1.PNG" alt="p1">
+                    <h2>方便輕巧</h2>
+                    <p>背在身上想拍就拍</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="p2.html">
+                    <img src="images/u2.PNG" alt="p2">
+                    <h2>顏色鮮艷</h2>
+                    <p>暖色系<br>自帶復古濾鏡</p>
+                </a>
+            </div> 
+
+            <div class="card">
+                <a href="p2.html">
+                    <img src="images/u3.PNG" alt="p3">
+                    <h2>自動閃燈</h2>
+                    <p>環境太暗也不怕</p>
+                </a>
+            </div>
+        </div>
+    </article>
+</section>
+
+<!--collection 2-->
+<section>
+    <h1>★ 拍攝效果展示 ★</h1>
+    <!--aside-->
+    <aside>
+        <div class="list" data-file="activity">活動紀錄</div>
+        <div class="list" data-file="food">飲食日常</div>
+        <div class="list" data-file="travel">戶外旅遊</div>
+    </aside>
+
+    <!--article-->
+    <article>
+        <!--content-->
+        <div class="content"></div> 
+        <!--content-->
+        <div class="content"></div> 
+        <!--content-->
+        <div class="content"></div> 
+    </article>
+</section>
+
+<!--小廣告-->
+<aside class="floating-ad" id="leftAd">
+    <div class="ad-header">
+        <span>★ AD</span>
+        <button type="button" class="ad-close" onclick="document.getElementById('leftAd').style.display='none'">×</button>
+    </div>
+
+    <a href="p1.html" class="ad-body">
+        <img src="images/ad.JPG" alt="宣傳小廣告">
+    </a>
+
+    <div class="ad-footer">ig@dooraku_o</div>
+</aside>
+
+<!--totop-->
+<div class="totopbt">
+    <a href="#gototop">top</a>                        
+</div>
+
+<!--footer-->
+<footer></footer> 
+
+</body>
+</html>
