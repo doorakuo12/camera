@@ -78,5 +78,10 @@ function getcon(filename, type) { //type影響觸發點擊事件的關鍵，讓�
           prevEl: '.swiper-button-prev',
         },
       });
-   
+
+// 點擊第一個分類（活動紀錄）的第一張卡片時，前往 p2.html
+  $(document).on('click', 'article .content:first-of-type .card:first-child', function () {
+        window.location.href = 'p2.html';
+      });
+
 });
