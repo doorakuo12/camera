@@ -334,13 +334,19 @@ article {
     box-shadow: 2px 2px 8px var(--textshadow);
 }
 
+/* 確保 <br> 換行時也會確實撐開 */
+.content .card {
+    line-height: 1.65;
+}
+
 .card h3 {
-    line-height: 1em;
+    line-height: 1.4;
+    margin: 14px 0 8px;
 }
 
 .card span {
     font-size: clamp(0.5rem, 1rem, 2rem);
-    line-height: 1em;
+    line-height: 1.65;
 }
 
 /* ==================================
@@ -431,6 +437,7 @@ article {
 
 .a_down p {
     margin: 0;
+    text-wrap: balance;
 }
 
 /* ==================================
@@ -649,7 +656,7 @@ footer {
 
     /* 1. 內文基礎字體縮小（會連帶縮小未特別指定字級的文字） */
     body {
-        font-size: 0.9rem;          /* 原本 1.3rem → 縮小為 0.9rem */
+        font-size: 0.9rem;          
     }
 
     /* 2. 主視覺大標題（Swiper 裡的 KITTY CAMERA） */
@@ -683,6 +690,14 @@ footer {
     .a_down h2 {
         font-size: 1.2rem;
         margin-bottom: 10px;
+    }
+
+    .a_down p {
+    max-width: 20em;        /* 一行最多約 17 個中文字 */
+    width: 100%;
+    margin: 0 auto;
+    text-wrap: balance;     /* 避免結尾只剩一兩個字 */
+    line-height: 1.6;      /* 行距*/
     }
 
     /* 7. 跑馬燈與導覽列字體同步縮小 */
@@ -744,6 +759,9 @@ footer {
     box-shadow: 0 4px 10px rgba(60, 42, 28, 0.1); /* 淡淡陰影增加卡片立體感 */
     }
 
+    .card p{
+        line-height: 1.6;
+    }
     /* 手機版：取消 hover 殘留浮起，改用點擊按壓（:active）回饋 */
     .card:hover {
         transform: none;
