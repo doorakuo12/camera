@@ -3,10 +3,10 @@
 /* ==================================
    字體引入（Google Fonts）
 ================================== */
-@import url('https://fonts.googleapis.com/css2?family=Rubik+Scribble&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Moirai+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Scribble&display=swap');/*hero大標題*/
+@import url('https://fonts.googleapis.com/css2?family=Moirai+One&display=swap');/*h1, h2各區塊標題*/
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital@0;1&display=swap');/*內文英文*/
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');/*內文中文*/
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200..900&display=swap');
 
 /* ==================================
@@ -52,7 +52,7 @@ body {
     max-width: 850px;       /* 【關鍵】限制電腦版最大寬度，覺得還太大可改 500px~600px */
     margin: 0 auto;         /* 【關鍵】讓整個 section 水平置中 */
     padding: 40px 20px;     /* 上下留白，左右留 20px 避免手機版貼邊 */
-    box-sizing: border-box;
+    box-sizing: border-box; /* 確保padding加上後不會撐破版面 */
 }
 
 .container h1 {
@@ -78,7 +78,7 @@ a:hover {
 header {
     width: 100%;
     height: auto;
-    display: flex;
+    display: flex; /*自動均分寬度*/
     background: #B3FDBC; /* 保留你設定的顏色 */
 }
 
@@ -106,8 +106,8 @@ nav {
     flex: 0 0 100%;
     text-align: center;
 
-    position: sticky;       /* 捲動時固定吸附在視窗最上方 */
-    top: 0;
+    position: sticky;       /* 在header下方 */
+    top: 0; /* 捲動時固定吸在視窗最上方 */
     z-index: 1000000;
 
     background: var(--themecolor_dark);
@@ -141,10 +141,10 @@ nav a {
 
 /* 疊加在輪播影片上的主標題 */
 .swiper-slide h1 {
-    position: absolute;
+    position: absolute; /*疊在上方*/
     top: 18%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); /*置中*/
 
     font-family: "Rubik Scribble", system-ui;
     font-size: 150px;
@@ -196,7 +196,7 @@ nav a {
     font-size: max(1.5rem, 1vw);
 }
 
-@keyframes marquee {
+@keyframes marquee { /* 無縫接軌 */
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
@@ -290,7 +290,7 @@ article {
     box-sizing: border-box;
 
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: wrap; /*照片滿一行就自動跳下一行*/
     gap: 10px;
 }
 
@@ -300,7 +300,7 @@ article {
 /*card*/
 .card-grid { /*三功能介紹*/
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 電腦版固定均分三欄 */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 分三欄，1fr剩餘空間分一份，最小0最大1fr*/
     gap: 10px;
     width: 100%;
     /* border-radius: 50%; */
@@ -330,7 +330,7 @@ article {
 
 /* 滑鼠移入卡片微微浮起並加陰影 */
 .card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-10px); /* 向上飄10px */
     box-shadow: 2px 2px 8px var(--textshadow);
 }
 
@@ -363,7 +363,7 @@ article {
 
 .detail-article {
     display: flex;
-    flex-direction: column; /* 【修改 1】改為上下垂直排列 */
+    flex-direction: column; /* 上下垂直排列 */
     width: 100%;
     border: solid 4px #B3FDBC;
     border-radius: 30px;
@@ -376,21 +376,21 @@ article {
 /* 卡片上半部：可橫向滑動的照片區 */
 .a_top {
     width: 100%;
-    display: flex;
-    gap: 0px;                      /* 圖片之間的空隙，視覺區隔更明顯 */
-    overflow-x: auto;
+    display: flex;                 /* 橫式排列 */
+    gap: 0px;                      /* 圖片之間的空隙*/
+    overflow-x: auto;              /* 開啟x捲軸 */
     scroll-snap-type: x mandatory; /* 滑動時自動吸附對齊 */
     -webkit-overflow-scrolling: touch;
 }
 
 .a_top img {
     display: block;
-    width: 90%;                    /* 【關鍵】改成 85%，讓右邊露出下一張照片 */
-    flex-shrink: 0;
+    width: 90%;                    /* 讓右邊露出下一張照片 */
+    flex-shrink: 0;                /* 防止照片壓扁 */
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: center;
-    scroll-snap-align: start;
+    scroll-snap-align: start;      /* 防止照片壓扁 */
 }
 
 /* --- 美化水平捲軸（Chrome / Edge / Safari） --- */
@@ -418,7 +418,7 @@ article {
     padding: 5%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: center;       /* 讓文字內容置中 */
     align-items: center;           /* 讓內部區塊水平置中 */
     text-align: center;            /* 讓文字內容置中 */
     line-height: 1.8rem;
@@ -443,15 +443,14 @@ article {
 /* ==================================
    小廣告（左側固定浮動視窗）
 ================================== */
-/*小廣告*/
 /* === 電腦版：直式長方形廣告框 === */
 .floating-ad {
-    position: fixed;
+    position: fixed; /*定在角落*/
     left: clamp(10px, 1.8vw, 28px);
     top: 75%;
     transform: translateY(-50%);
-    width: clamp(130px, 13vw, 200px); /* 隨螢幕寬度等比例縮放 */
-    z-index: 9999;
+    width: clamp(130px, 13vw, 200px); /* （最小值、理想值％、最大值，佔螢幕的13%不小於130px大於200px） */
+    z-index: 9999; /*圖層概念*/
 
     display: grid;
     grid-template-columns: 1fr;
@@ -470,7 +469,7 @@ article {
 
 /* 滑鼠移入廣告時微放大傾斜 */
 .floating-ad:hover {
-    transform: translateY(-50%) scale(1.05) rotate(-1.5deg);
+    transform: translateY(-50%) scale(1.05) rotate(-1.5deg); /* 放大歪頭 */
 }
 
 /* 廣告頂部標題列 */
@@ -513,7 +512,7 @@ article {
     grid-area: image;
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 1; /*鎖定比例*/
     overflow: hidden;
     background: #ffffff;
 }
@@ -752,10 +751,10 @@ footer {
     }
 
     .card {
-    border: 3px solid #B3FDBC;                    /* 搭配頁首與 p2 的薄荷綠框線 */
-    border-radius: 24px;                          /* 圓角外框 */
+    border: 3px solid #B3FDBC;                    
+    border-radius: 24px;                            /* 圓角外框 */
     background-color: #ffffff;                    /* 白底讓區塊更明確 */
-    padding: 16px;                                /* 留出內距，避免圖文貼到框線 */
+    padding: 16px;                                  /* 留出內距，避免圖文貼到框線 */
     box-shadow: 0 4px 10px rgba(60, 42, 28, 0.1); /* 淡淡陰影增加卡片立體感 */
     }
 
@@ -782,7 +781,7 @@ footer {
     /* 限制單欄時的卡片寬度，避免插畫與灰底標題被撐得過大 */
     .card-grid .card {
         width: 100%;
-        max-width: 260px;             /* 覺得太大或太小可調整此數值（例如 200px～280px） */
+        max-width: 260px;             /* 覺得太大或太小可調整此數值 */
         margin: 0 auto;               /* 讓每張卡片水平置中 */
     }
 
